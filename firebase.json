@@ -1,0 +1,33 @@
+{
+  "auth": {
+    "providers": {
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Praxis",
+        "supportEmail": "beingamit4197@gmail.com",
+        "authorizedRedirectUris": [
+          "http://localhost",
+          "https://praxis-learn.web.app",
+          "https://praxis-learn.firebaseapp.com",
+          "https://praxis-learning-4197.firebaseapp.com",
+          "https://praxis-learning-4197.web.app"
+        ]
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "hosting": {
+    "site": "praxis-learn",
+    "public": "build",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

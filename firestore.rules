@@ -1,0 +1,100 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isMentor() {
+      return signedIn() && userRole() == 'mentor';
+    }
+
+    function isIntern() {
+      return signedIn() && userRole() == 'intern';
+    }
+
+    function authEmail() {
+      return request.auth.token.email.lower();
+    }
+
+    match /users/{userId} {
+      allow get: if signedIn() && (request.auth.uid == userId || isMentor());
+      allow list: if isMentor() || (isIntern() && resource.data.role == 'mentor');
+      allow write: if signedIn() && request.auth.uid == userId;
+    }
+
+    match /tasks/{taskId} {
+      allow read: if isMentor() || (isIntern() && request.auth.uid in resource.data.assignedInternIds);
+      allow create: if isMentor() && request.resource.data.createdBy == request.auth.uid;
+      allow update, delete: if isMentor()
+        && (resource.data.createdBy == request.auth.uid || resource.data.studioHostId == request.auth.uid);
+    }
+
+    match /submissions/{submissionId} {
+      allow read: if isMentor() || (signedIn() && resource.data.internId == request.auth.uid);
+      allow create: if isIntern() && request.resource.data.internId == request.auth.uid;
+      allow update: if (isIntern() && resource.data.internId == request.auth.uid)
+        || (
+          isMentor()
+          && request.resource.data.internId == resource.data.internId
+          && request.resource.data.taskId == resource.data.taskId
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'mentorMessage', 'mentorReplyId', 'reviewedAt', 'reviewedBy', 'reviewedByName'])
+        );
+    }
+
+    match /notifications/{notificationId} {
+      allow read, update: if signedIn() && resource.data.userId == request.auth.uid;
+      allow create: if signedIn();
+    }
+
+    match /files/{fileId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.ownerId == request.auth.uid;
+      match /chunks/{chunkId} {
+        allow read: if signedIn();
+        allow create: if signedIn();
+      }
+    }
+
+    match /cohorts/{cohortId} {
+      allow read: if isMentor();
+      allow create: if isMentor()
+        && cohortId == request.auth.uid
+        && request.resource.data.hostId == request.auth.uid;
+      allow update: if (isMentor() && resource.data.hostId == request.auth.uid)
+        || (
+          signedIn()
+          && authEmail() in resource.data.pendingInviteEmails
+          && request.resource.data.hostId == resource.data.hostId
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['coHostIds', 'pendingInviteEmails', 'updatedAt'])
+        );
+    }
+
+    match /invites/{inviteId} {
+      allow read: if signedIn() && (
+        resource.data.email == authEmail()
+        || (isMentor() && resource.data.hostId == request.auth.uid)
+      );
+      allow create: if isMentor()
+        && request.resource.data.hostId == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow update: if signedIn()
+        && resource.data.email == authEmail()
+        && resource.data.status == 'pending'
+        && request.resource.data.status in ['accepted', 'declined']
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'respondedAt', 'respondedBy']);
+    }
+
+    match /mail/{mailId} {
+      allow create: if isMentor() && request.resource.data.createdBy == request.auth.uid;
+      allow read: if isMentor() && resource.data.createdBy == request.auth.uid;
+    }
+  }
+}

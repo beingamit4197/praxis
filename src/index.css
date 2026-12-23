@@ -1,0 +1,369 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #f6faf7;
+  color: #181d1b;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+aside.praxis-side-nav {
+  width: 280px !important;
+}
+
+.praxis-screen-embed .min-h-screen {
+  min-height: 0 !important;
+}
+
+.praxis-screen-embed aside[aria-label='Primary navigation'],
+.praxis-screen-embed .min-h-screen > div.relative.z-10 > header {
+  display: none !important;
+}
+
+#praxis-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 80;
+  max-width: 320px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #006251;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  box-shadow: 0 12px 36px -8px rgba(6, 125, 104, 0.28);
+}
+
+[data-component-id='card-elevated-progress'] {
+  cursor: pointer;
+}
+
+.praxis-nav-children {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 280ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 220ms ease;
+}
+
+.praxis-nav-group.is-open .praxis-nav-children {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.praxis-nav-children-inner {
+  overflow: hidden;
+}
+
+.praxis-nav-toggle {
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.praxis-nav-group.is-open .praxis-nav-toggle {
+  transform: rotate(180deg);
+}
+
+.praxis-main-column {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.praxis-main-scroll {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.praxis-main-scroll:has(.praxis-list-stage) {
+  max-width: none;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0;
+}
+
+.praxis-list-stage {
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.praxis-list-stage:has(.gooey-nav),
+.praxis-list-stage:has(.specular-button) {
+  overflow: visible;
+}
+
+.praxis-main-scroll:has(.gooey-nav),
+.praxis-main-scroll:has(.specular-button) {
+  overflow-x: clip;
+  overflow-clip-margin: 72px;
+}
+
+.praxis-gooey-tabs {
+  overflow: visible;
+  max-width: 100%;
+}
+
+.praxis-glass-mark.glass-icons {
+  margin: 0;
+  justify-content: flex-start;
+  flex: none;
+}
+
+.glass-icon-glyph {
+  width: 48%;
+  height: 48%;
+  font-size: calc(var(--glass-icons-size) * 0.42);
+}
+
+.glass-icon-glyph .material-symbols-outlined {
+  font-size: inherit;
+  width: 1em;
+  height: 1em;
+}
+
+.praxis-list-stage-content {
+  box-sizing: border-box;
+  width: min(1120px, 100%);
+  margin-inline: auto;
+  padding: 32px 32px 460px;
+}
+
+.praxis-list-stage-content--fit {
+  padding: 32px;
+}
+
+.praxis-list-stage-content--dashboard {
+  padding: 32px 32px 250px;
+}
+
+.praxis-corner-art-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.praxis-corner-art {
+  position: absolute;
+  right: -36px;
+  bottom: -28px;
+  width: 420px;
+  height: 420px;
+  object-fit: contain;
+  opacity: 0.3;
+  pointer-events: none;
+  transform: rotate(-8deg);
+  transform-origin: center center;
+}
+
+.praxis-corner-art--notebook {
+  right: -42px;
+  bottom: -24px;
+}
+
+.praxis-corner-art--revenue {
+  position: fixed;
+  right: -26px;
+  bottom: -18px;
+  width: 268px;
+  height: 268px;
+}
+
+@media (max-height: 860px) {
+  .praxis-list-stage-content--dashboard {
+    padding-bottom: 196px;
+  }
+
+  .praxis-corner-art--revenue {
+    right: -18px;
+    bottom: -14px;
+    width: 196px;
+    height: 196px;
+  }
+}
+
+.praxis-corner-art--typewriter {
+  right: -28px;
+  bottom: -18px;
+  width: 248px;
+  height: 248px;
+}
+
+@media (max-height: 860px) {
+  .praxis-corner-art--typewriter {
+    right: -18px;
+    bottom: -12px;
+    width: 156px;
+    height: 156px;
+  }
+}
+
+.praxis-empty-art {
+  display: block;
+  width: min(320px, 100%);
+  height: auto;
+  pointer-events: none;
+}
+
+.praxis-review-scroll {
+  min-height: 0;
+}
+
+.praxis-notify-panel {
+  position: fixed;
+  z-index: 70;
+  transform-origin: top right;
+  opacity: 0;
+  transform: translateY(-8px) scale(0.98);
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(18px);
+  border-radius: 20px;
+  box-shadow: 0 18px 48px -16px rgba(6, 125, 104, 0.28);
+  transition:
+    opacity 180ms cubic-bezier(0.3, 0, 1, 1),
+    transform 180ms cubic-bezier(0.3, 0, 1, 1);
+}
+
+.praxis-notify-panel.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  transition:
+    opacity 240ms cubic-bezier(0.2, 0, 0, 1),
+    transform 260ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.praxis-notify-list {
+  max-height: min(420px, calc(100vh - 140px));
+  overflow-y: auto;
+}
+
+.praxis-notify-item {
+  transition: background-color 160ms ease;
+}
+
+.praxis-notify-item:hover {
+  background: #f0f5f1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .praxis-nav-children,
+  .praxis-nav-toggle,
+  .praxis-notify-panel,
+  .praxis-notify-panel.is-open,
+  .praxis-notify-item {
+    transition: none;
+  }
+}
+
+.praxis-logo {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 26%;
+  cursor: pointer;
+  outline-offset: 3px;
+}
+
+.praxis-logo .tick {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+.praxis-logo .pop {
+  transform-box: view-box;
+  transform-origin: 55px 45px;
+}
+
+.praxis-logo:hover .tick,
+.praxis-logo:focus-visible .tick,
+.praxis-logo.is-playing .tick {
+  animation: praxis-tick-draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.praxis-logo:hover .pop,
+.praxis-logo:focus-visible .pop,
+.praxis-logo.is-playing .pop {
+  animation: praxis-tick-pop 0.35s 0.65s ease;
+}
+
+@keyframes praxis-tick-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes praxis-tick-pop {
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .praxis-logo,
+  .praxis-logo * {
+    animation: none !important;
+  }
+}
+
+.praxis-invite-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(24, 29, 27, 0.42);
+}
+
+.praxis-invite-dialog {
+  width: min(480px, 100%);
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 18px 48px -16px rgba(6, 125, 104, 0.28);
+  padding: 28px;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: 'Source Code Pro', monospace;
+}
